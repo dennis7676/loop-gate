@@ -1,0 +1,14 @@
+{
+  "name": "loop-gate-catalog",
+  "owner": {
+    "name": "dennis7676"
+  },
+  "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop.",
+  "plugins": [
+    {
+      "name": "loop-gate",
+      "source": "./plugins/loop-gate",
+      "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop."
+    }
+  ]
+}

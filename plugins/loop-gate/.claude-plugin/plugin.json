@@ -1,0 +1,9 @@
+{
+  "name": "loop-gate",
+  "version": "1.0.0",
+  "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop.",
+  "license": "MIT",
+  "author": {
+    "name": "dennis7676"
+  }
+}

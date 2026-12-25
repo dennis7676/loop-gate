@@ -1,0 +1,338 @@
+[
+  {
+    "id": "trigger",
+    "group": "design",
+    "en": {
+      "title": "Trigger",
+      "ask": "What starts this loop: a schedule, an event or a threshold?",
+      "evidence": "The schedule line, the event name or the threshold value."
+    },
+    "ko": {
+      "title": "시작 조건",
+      "ask": "무엇이 이 루프를 시작합니까. 일정, 이벤트, 임계값 가운데 무엇입니까.",
+      "evidence": "일정 줄, 이벤트 이름, 임계값."
+    }
+  },
+  {
+    "id": "done",
+    "group": "design",
+    "en": {
+      "title": "Done condition",
+      "ask": "Can a program decide that one run is finished and correct?",
+      "evidence": "The command or function that decides, and what it compares."
+    },
+    "ko": {
+      "title": "완료 조건",
+      "ask": "한 번의 실행이 끝났고 맞았는지 프로그램이 판정할 수 있습니까.",
+      "evidence": "판정하는 명령이나 함수, 그리고 대조하는 값."
+    }
+  },
+  {
+    "id": "steps",
+    "group": "design",
+    "en": {
+      "title": "Check per step",
+      "ask": "If the loop has several steps, does each step have its own check?",
+      "evidence": "The check for each step. A single check at the end hides which step failed."
+    },
+    "ko": {
+      "title": "단계별 확인",
+      "ask": "단계가 여럿이면 단계마다 확인이 있습니까.",
+      "evidence": "단계별 확인 방법. 확인이 끝에 하나뿐이면 어느 단계가 틀렸는지 알 수 없습니다."
+    }
+  },
+  {
+    "id": "stop",
+    "group": "design",
+    "en": {
+      "title": "Stop condition",
+      "ask": "What makes the loop stop on its own?",
+      "evidence": "The condition and where it is written in the design."
+    },
+    "ko": {
+      "title": "중단 조건",
+      "ask": "루프가 스스로 멈추는 조건이 무엇입니까.",
+      "evidence": "조건과 그 조건이 적힌 위치."
+    }
+  },
+  {
+    "id": "goal",
+    "group": "design",
+    "en": {
+      "title": "Limits for goal loops",
+      "ask": "If it repeats until a goal is met: is there an iteration cap, a budget cap, a success function and a path to a person?",
+      "evidence": "The four values. If the loop runs once per trigger, answer n/a and say so."
+    },
+    "ko": {
+      "title": "목표형 상한",
+      "ask": "목표를 이룰 때까지 반복한다면 반복 상한, 예산 상한, 성공 판정 함수, 사람에게 넘기는 경로가 있습니까.",
+      "evidence": "네 가지 값. 시작 조건마다 한 번만 실행하면 해당 없음과 그 이유."
+    }
+  },
+  {
+    "id": "state",
+    "group": "design",
+    "en": {
+      "title": "State outside the agent",
+      "ask": "Is the state written to a file or a board, not kept in the conversation?",
+      "evidence": "The file or board, and what is written after each run."
+    },
+    "ko": {
+      "title": "상태 외부 기록",
+      "ask": "상태를 대화 문맥이 아닌 파일이나 보드에 적습니까.",
+      "evidence": "파일이나 보드, 실행마다 적는 내용."
+    }
+  },
+  {
+    "id": "checker",
+    "group": "design",
+    "en": {
+      "title": "Maker and checker",
+      "ask": "Does something other than the maker verify the output?",
+      "evidence": "Who or what checks, and that it cannot be the same run that produced the output."
+    },
+    "ko": {
+      "title": "만든 쪽과 확인하는 쪽",
+      "ask": "만든 주체가 아닌 다른 주체가 산출물을 확인합니까.",
+      "evidence": "확인하는 주체, 그리고 산출한 실행과 다르다는 점."
+    }
+  },
+  {
+    "id": "risk",
+    "group": "design",
+    "en": {
+      "title": "Risk of each action",
+      "ask": "Is every action labelled by how hard it is to undo, and do the hard ones wait for a person?",
+      "evidence": "The list of actions with labels, and the approval step for deletion, sending and spending."
+    },
+    "ko": {
+      "title": "행동별 위험",
+      "ask": "행동마다 되돌리기 어려운 정도를 표시했고, 어려운 행동은 사람을 기다립니까.",
+      "evidence": "행동 목록과 표시, 삭제와 발송과 지출의 승인 단계."
+    }
+  },
+  {
+    "id": "human",
+    "group": "design",
+    "en": {
+      "title": "Human on the loop",
+      "ask": "Is there a digest, a way to answer, an approval gate and a switch to turn it off?",
+      "evidence": "Where the digest goes, how a person replies, where approval happens, how to turn it off."
+    },
+    "ko": {
+      "title": "사람의 감독",
+      "ask": "요약 보고, 회신 경로, 승인 지점, 끄는 방법이 있습니까.",
+      "evidence": "요약이 가는 곳, 회신 방법, 승인 위치, 끄는 방법."
+    }
+  },
+  {
+    "id": "watch",
+    "group": "design",
+    "en": {
+      "title": "Someone notices when it dies",
+      "ask": "Does the loop write a heartbeat on success, and does something outside the loop notice when the heartbeat stops?",
+      "evidence": "The heartbeat file or signal, and the outside watcher. A loop cannot report its own death."
+    },
+    "ko": {
+      "title": "멈춤 감지",
+      "ask": "성공할 때마다 하트비트를 남기고, 루프 밖의 무엇이 하트비트 중단을 알아챕니까.",
+      "evidence": "하트비트 파일이나 신호, 바깥의 감시 주체. 루프는 자기 죽음을 보고하지 못합니다."
+    }
+  },
+  {
+    "id": "rollout",
+    "group": "design",
+    "en": {
+      "title": "Staged rollout",
+      "ask": "Is the plan one manual run, then supervised runs, then unattended runs?",
+      "evidence": "The three stages and what moves the loop to the next one."
+    },
+    "ko": {
+      "title": "단계적 도입",
+      "ask": "수동 1회, 감독 실행, 무인 실행 순서의 계획이 있습니까.",
+      "evidence": "세 단계와 다음 단계로 넘어가는 기준."
+    }
+  },
+  {
+    "id": "tier",
+    "group": "design",
+    "en": {
+      "title": "Model tier",
+      "ask": "Do the cheap steps use a cheap model, and only the judgement use a strong one?",
+      "evidence": "The model for each step. If no model is called, answer n/a and say so."
+    },
+    "ko": {
+      "title": "모델 등급",
+      "ask": "단순한 단계는 저렴한 모델이, 판단만 상위 모델이 맡습니까.",
+      "evidence": "단계별 모델. 모델을 호출하지 않으면 해당 없음과 그 이유."
+    }
+  },
+  {
+    "id": "duplicate",
+    "group": "design",
+    "en": {
+      "title": "Not a duplicate",
+      "ask": "Did you compare it with the loops you already run?",
+      "evidence": "The list you compared against and the nearest existing loop."
+    },
+    "ko": {
+      "title": "중복 확인",
+      "ask": "이미 실행 중인 루프와 대조했습니까.",
+      "evidence": "대조한 목록과 가장 가까운 기존 루프."
+    }
+  },
+  {
+    "id": "blindspot",
+    "group": "design",
+    "en": {
+      "title": "What the check cannot see",
+      "ask": "Did you write down what this loop's automatic check will not catch?",
+      "evidence": "At least one named blind spot. Passing a check is not the same as working."
+    },
+    "ko": {
+      "title": "자동 확인의 한계",
+      "ask": "이 루프의 자동 확인이 발견하지 못하는 것을 미리 적었습니까.",
+      "evidence": "이름을 붙인 한계 하나 이상. 확인을 통과한 것과 정상인 것은 다릅니다."
+    }
+  },
+  {
+    "id": "actionable",
+    "group": "message",
+    "en": {
+      "title": "An alert someone can act on",
+      "ask": "When this alert arrives, is there something the receiver can do?",
+      "evidence": "The action. If there is none, do not send the alert."
+    },
+    "ko": {
+      "title": "행동할 수 있는 알림",
+      "ask": "이 알림을 받은 쪽이 할 수 있는 행동이 있습니까.",
+      "evidence": "그 행동. 없으면 알림을 보내지 않습니다."
+    }
+  },
+  {
+    "id": "repeat",
+    "group": "message",
+    "en": {
+      "title": "No repeats",
+      "ask": "While the same state continues, what stops the same alert from being sent again?",
+      "evidence": "The suppression rule."
+    },
+    "ko": {
+      "title": "반복 억제",
+      "ask": "같은 상태가 이어질 때 같은 알림의 재발송을 무엇이 막습니까.",
+      "evidence": "억제 규칙."
+    }
+  },
+  {
+    "id": "placeholder",
+    "group": "message",
+    "en": {
+      "title": "Placeholders in the text",
+      "ask": "Does the message template use placeholders, not example values?",
+      "evidence": "The template."
+    },
+    "ko": {
+      "title": "자리표시자",
+      "ask": "알림 문구가 예시 값이 아닌 자리표시자를 씁니까.",
+      "evidence": "문구 원본."
+    }
+  },
+  {
+    "id": "recipient",
+    "group": "message",
+    "en": {
+      "title": "Person or agent",
+      "ask": "Is the receiver a person or an agent? Decide by who answers for the result, not by who is addressed.",
+      "evidence": "The receiver and who answers for the result."
+    },
+    "ko": {
+      "title": "받는 쪽 구분",
+      "ask": "받는 쪽이 사람입니까 에이전트입니까. 누구에게 하는 말인지가 아니라 결과를 누가 책임지는지로 정합니다.",
+      "evidence": "받는 쪽과 결과를 책임지는 쪽."
+    }
+  },
+  {
+    "id": "session",
+    "group": "llm",
+    "en": {
+      "title": "Which session runs it",
+      "ask": "Which model, which effort setting and how much context does each wake carry?",
+      "evidence": "The three values. A mechanical check belongs in a small model and a fresh session, not in a long expensive one."
+    },
+    "ko": {
+      "title": "실행 세션",
+      "ask": "깨어날 때마다 어떤 모델, 어떤 노력 설정, 얼마만큼의 문맥을 씁니까.",
+      "evidence": "세 값. 기계적 확인은 작은 모델의 새 세션에서 실행합니다."
+    }
+  },
+  {
+    "id": "wakes",
+    "group": "llm",
+    "en": {
+      "title": "Wakes per day",
+      "ask": "How many times a day does it wake a model, multiplied by the context per wake?",
+      "evidence": "The number. Wake the lead session on completion only, not on progress."
+    },
+    "ko": {
+      "title": "하루 깨움 횟수",
+      "ask": "하루에 모델을 몇 번 깨우고, 깨움마다 문맥이 얼마입니까.",
+      "evidence": "그 수치. 지휘 세션은 완료 때만 깨우고 진행 알림으로는 깨우지 않습니다."
+    }
+  },
+  {
+    "id": "usage",
+    "group": "llm",
+    "en": {
+      "title": "Usage the day after",
+      "ask": "How will you compare model usage the day after you register it?",
+      "evidence": "The command or page you will read, and the date."
+    },
+    "ko": {
+      "title": "다음 날 사용량",
+      "ask": "등록 다음 날 모델 사용량을 어떻게 대조합니까.",
+      "evidence": "확인할 명령이나 화면, 날짜."
+    }
+  },
+  {
+    "id": "firstrun",
+    "group": "after",
+    "en": {
+      "title": "First run finished",
+      "ask": "Did the first run end, and with which exit code?",
+      "evidence": "The exit code from the scheduler. A job that never exited is stuck."
+    },
+    "ko": {
+      "title": "첫 실행 종료",
+      "ask": "첫 실행이 끝났고 종료 코드가 무엇입니까.",
+      "evidence": "스케줄러가 보여 주는 종료 코드. 끝난 적이 없으면 멈춘 상태입니다."
+    }
+  },
+  {
+    "id": "restarts",
+    "group": "after",
+    "en": {
+      "title": "Not a restart loop",
+      "ask": "Did you read the run count twice, a few minutes apart?",
+      "evidence": "The two counts. A crashing program with keep-alive restarts forever."
+    },
+    "ko": {
+      "title": "재시작 반복 아님",
+      "ask": "실행 횟수를 몇 분 간격으로 두 번 읽었습니까.",
+      "evidence": "두 수치. 죽는 프로그램에 자동 재시작이 걸리면 끝없이 되살아납니다."
+    }
+  },
+  {
+    "id": "registry",
+    "group": "after",
+    "en": {
+      "title": "Listed in your registry",
+      "ask": "Is the job in your own list of jobs?",
+      "evidence": "The line in the list. Without it you cannot tell removed from vanished."
+    },
+    "ko": {
+      "title": "등록부 기재",
+      "ask": "이 작업이 본인의 작업 목록에 있습니까.",
+      "evidence": "목록의 해당 줄. 없으면 내린 것과 사라진 것을 구분할 수 없습니다."
+    }
+  }
+]

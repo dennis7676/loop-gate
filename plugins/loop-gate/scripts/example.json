@@ -1,0 +1,102 @@
+{
+  "loop": "weekly-digest",
+  "purpose": "Every Monday, summarize last week's closed issues and post one message to the team channel.",
+  "items": {
+    "trigger": {
+      "verdict": "pass",
+      "evidence": "Scheduler entry: Mondays 08:00 local time."
+    },
+    "done": {
+      "verdict": "pass",
+      "evidence": "check_digest compares the issue count in the summary with the tracker query."
+    },
+    "steps": {
+      "verdict": "pass",
+      "evidence": "collect, summarize and post each write a line to digest-log.jsonl; check_digest reads all three."
+    },
+    "stop": {
+      "verdict": "pass",
+      "evidence": "Design section 4: two failed runs in a row disable the schedule."
+    },
+    "goal": {
+      "verdict": "na",
+      "evidence": "Runs once per trigger. It does not repeat until a goal is met."
+    },
+    "state": {
+      "verdict": "pass",
+      "evidence": "digest-log.jsonl holds the last run, the issue ids and the message id."
+    },
+    "checker": {
+      "verdict": "pass",
+      "evidence": "A separate small-model call rereads the summary against the issue list."
+    },
+    "risk": {
+      "verdict": "pass",
+      "evidence": "Only one outward action: posting one message. The first four weeks post to a draft channel."
+    },
+    "human": {
+      "verdict": "pass",
+      "evidence": "The message is the digest; replies in the thread are read next run; DIGEST_OFF file turns it off."
+    },
+    "watch": {
+      "verdict": "pass",
+      "evidence": ""
+    },
+    "rollout": {
+      "verdict": "pass",
+      "evidence": "Week 1 manual, weeks 2 to 4 draft channel, then unattended."
+    },
+    "tier": {
+      "verdict": "pass",
+      "evidence": "Collection is a script. Summary uses the small model. No strong model."
+    },
+    "duplicate": {
+      "verdict": "pass",
+      "evidence": "Compared with the three sheets in this folder. Nearest: daily-standup-notes, different source."
+    },
+    "blindspot": {
+      "verdict": "",
+      "evidence": ""
+    },
+    "actionable": {
+      "verdict": "pass",
+      "evidence": "Receivers can reopen an issue from the list."
+    },
+    "repeat": {
+      "verdict": "pass",
+      "evidence": "One message per week. A failed run posts nothing."
+    },
+    "placeholder": {
+      "verdict": "pass",
+      "evidence": "Template uses {week} and {issue_list}."
+    },
+    "recipient": {
+      "verdict": "pass",
+      "evidence": "People in the team channel. The loop owner answers for wrong summaries."
+    },
+    "session": {
+      "verdict": "pass",
+      "evidence": "Small model, default effort, fresh session, about 8K of context."
+    },
+    "wakes": {
+      "verdict": "pass",
+      "evidence": "One wake per week."
+    },
+    "usage": {
+      "verdict": "pass",
+      "evidence": "Read the usage page on Tuesday after the first unattended run."
+    },
+    "firstrun": {
+      "verdict": "",
+      "evidence": ""
+    },
+    "restarts": {
+      "verdict": "",
+      "evidence": ""
+    },
+    "registry": {
+      "verdict": "",
+      "evidence": ""
+    }
+  }
+}
