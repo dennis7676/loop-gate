@@ -1,7 +1,7 @@
 {
   "name": "loop-gate",
-  "version": "1.0.0",
-  "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop.",
+  "version": "1.0.1",
+  "description": "24 questions to answer before you add a cron job or agent loop, so it does not fail silently or run away.",
   "license": "MIT",
   "author": {
     "name": "dennis7676"

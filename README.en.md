@@ -2,16 +2,39 @@
 
 [한국어](README.md)
 
-Answer 24 questions before you register one more cron job or agent loop. Each answer needs evidence that someone else can check again. A pass without evidence counts as a fail. An n/a also needs a reason. The tool judges the sheet you filled in. It does not register the job for you, and it does not block anything.
+**Before you add a cron job or an agent loop, Loop Gate finds the gaps that let it stop silently or run forever.**
+
+![Finding the gap before a job is registered](docs/overview.svg)
+
+## When to use it
+
+- You are about to add one more scheduled job.
+- You are about to turn on an agent that repeats by itself.
+- An automation of yours once stopped and nobody noticed.
+
+## Get started
+
+1. In a terminal on a computer with Claude Code, run two lines.
+
+<pre>claude plugin marketplace add dennis7676/loop-gate
+claude plugin install loop-gate@loop-gate-catalog</pre>
+
+2. Open a new session, type `/loop-gate:loop-gate` and say: **"Check this cron job before I register it"**
+3. You get a pass or fail table for 24 questions. A pass without evidence counts as a fail. An n/a also needs a reason.
+
+The tool only judges the sheet you filled in. It does not register the job for you, and it does not block anything.
 
 ## Try it in 30 seconds
 
-From the project root, run the synthetic example. It judges one made-up design that ships with the project and reads nothing else on your computer.
+You can look before you install. Download the repository and, from its root, run the synthetic example. It judges one made-up design that ships with the project and reads nothing else on your computer.
 
 ```sh
 tool=plugins/loop-gate/scripts/main.py
 python3 "$tool" example
 ```
+
+<details>
+<summary>Show the full example output</summary>
 
 ```text
 Loop "weekly-digest" | stage design
@@ -40,6 +63,8 @@ Loop "weekly-digest" | stage design
 Pass 18/21 | Fail 2 | N/A 1
 Not ready. Fix rows 10, 14 and judge again.
 ```
+
+</details>
 
 Row 10 says pass but has no evidence. Row 14 has no answer. The loop is not ready until both rows are filled.
 
@@ -89,6 +114,8 @@ A monitor tells you what already happened. A question before registration keeps 
 Answer rows 1 to 21 before you register. Answer rows 22 to 24 after. Run `python3 "$tool" questions` to see what counts as evidence for each row.
 
 ## Install
+
+The quickest way is the two lines in [Get started](#get-started). Below is how to use a downloaded copy.
 
 Clone or unzip the project on macOS or Linux. Use Python 3.9 or newer. No additional packages are required. Other coding agents can run the same commands.
 
@@ -158,7 +185,8 @@ With Git, run `git pull --ff-only`. With a ZIP, unpack the new release into a ne
 
 - "row missing" means a row was deleted from the sheet. Restore it from a sheet created with new.
 - "Unknown item" means an item name is misspelled.
-- For a path error, check that the folder exists. In a new terminal, set the tool variable from the example again.
+- "No folder is set yet" means setup has not run. Follow "Set up your folder" first.
+- "Folder not found" means the folder does not exist. Create it or choose another one. In a new terminal, set the tool variable from the example again.
 
 ## Related work
 

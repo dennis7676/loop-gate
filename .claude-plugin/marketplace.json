@@ -3,12 +3,12 @@
   "owner": {
     "name": "dennis7676"
   },
-  "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop.",
+  "description": "24 questions to answer before you add a cron job or agent loop, so it does not fail silently or run away.",
   "plugins": [
     {
       "name": "loop-gate",
       "source": "./plugins/loop-gate",
-      "description": "Ask 24 evidence-backed questions before you register one more cron job or agent loop."
+      "description": "24 questions to answer before you add a cron job or agent loop, so it does not fail silently or run away."
     }
   ]
 }
